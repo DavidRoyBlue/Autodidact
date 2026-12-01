@@ -5,6 +5,27 @@ the reason. Durable architectural choices get an ADR in
 `architecture/ADRs/` instead; this log is for operational and sequencing calls
 that an ADR would be too heavy for. Newest first.
 
+## 2026-12-01 — No session or issue tracking machinery; issues are filed on purpose
+
+Autodidact no longer opens or records a GitHub issue per session, mirrors plan
+files to issues, syncs a project board, or files issues from a scheduled
+workflow. Issues are filed by people on purpose; a PR that fully resolves one
+says `Closes #N`. Work is tracked by PRs, `docs/roadmap.md`, `docs/tasks.md`
+and those issues.
+
+Why: David decided "remove it all" because the machinery made an issue per
+session, not per task: the 2026-12-01 cleanup closed 102 junk issues (73
+session records, 16 generated reports) and the hooks opened 5 more that same
+day; no other repo of his has it. Gives up automatic issue status and the
+parent-close guard. Reversing means rebuilding `issuekit/` from git history.
+
+Replaces: the first-prompt and Stop session hooks, `issuekit/` (plan-file sync,
+issue map, board status sync, parent-close guard, PR auto-label, label
+bootstrap), the `parent-close-guard`, `project-status-sync`, `pr-autolabel` and
+`claude-weekly-maintenance` workflows, adr-review's monthly issue-filing sweep
+and `/resolve-children`. Unused labels, Project board #4 and `PROJECT_PAT` are
+left for David/Mario to remove by hand.
+
 ## 2026-09-29 — Catch-up prod deploy (#320)
 
 Owner (David) answers to the runbook worker's questions; the runbook itself is
