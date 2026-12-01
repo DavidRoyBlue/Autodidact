@@ -51,4 +51,4 @@ Native Google can't run in Expo Go — must be a custom dev build.
 - [ ] Tick the checkboxes in the Phase-1 and Phase-2 plan files and add a `> Completed: <date>` marker.
 - [ ] `git mv` the Phase-1 plan, Phase-2 plan, and the social-sign-in spec → `docs/superpowers/.../​_done/`; update the subfolder `README.md` indexes. (Coordinate with any session restructuring those folders.)
 - [ ] Delete `note-to-self.md` once the above is green.
-- [ ] Close parent **#51** (and this sub-issue) — the hook closes on the `_done/` move; otherwise `gh issue close 51 -c "Social sign-in shipped + verified on device."`.
+- [ ] Close parent **#51** (and this sub-issue): `gh issue close 51 -c "Social sign-in shipped + verified on device."`.

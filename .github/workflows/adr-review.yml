@@ -1,24 +1,10 @@
 name: ADR Review
 
-# An ADR review earns its cost at two moments, so this workflow has two jobs:
-#   1. review-new-adr   — a *new* architectural decision is born (a PR ADDS an
-#      ADR file). Outsider critique posted as a PR comment. Advisory only
-#      (continue-on-error) and skipped entirely when a PR merely edits, moves, or
-#      supersedes existing ADRs.
-#   2. review-all-adrs  — periodic / on-demand full sweep for cross-ADR drift,
-#      posted as a GitHub Issue. Runs monthly and via manual dispatch.
-# It deliberately does NOT run on every push or every ADR edit (that was noise).
+# Outsider critique of a *new* architectural decision (a PR ADDS an ADR file), posted as a
+# PR comment. Advisory only (continue-on-error) and skipped when a PR merely edits, moves, or
+# supersedes existing ADRs.
 
 on:
-  workflow_dispatch:
-    inputs:
-      adr_glob:
-        description: 'Glob for ADRs to review (default: docs/architecture/ADRs/**/*.md)'
-        required: false
-        default: 'docs/architecture/ADRs/**/*.md'
-  schedule:
-    # 09:00 UTC on the 1st of each month — periodic drift check (default branch only).
-    - cron: '0 9 1 * *'
   pull_request:
     types: [opened, synchronize, reopened]
     paths:
@@ -29,17 +15,15 @@ on:
 permissions:
   contents: read
   pull-requests: write
-  issues: write
   id-token: write
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 
 jobs:
-  # ── Per-PR: only when a genuinely NEW ADR is added ────────────────────────
   review-new-adr:
-    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -136,48 +120,3 @@ jobs:
             - Be specific. "Won't scale" is useless; "assumes <10K req/s, but service-X handles 80K according to docs/scaling.md" is useful.
             - Cite the codebase. When you reference fit, reversibility, or consistency, point at specific files or ADRs.
             - Do not edit the ADR. Do not approve or request changes. Comment only.
-
-  # ── Periodic / on-demand: full cross-ADR drift sweep ──────────────────────
-  review-all-adrs:
-    if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: anthropics/claude-code-action@v1
-        with:
-          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          # Reads ADRs + scans the codebase, then creates an Issue via
-          # `gh issue create` — Read/Grep/Glob/Bash must be allowed explicitly.
-          claude_args: |
-            --max-turns 50
-            --model claude-opus-4-7
-            --allowed-tools "Read,Grep,Glob,Bash"
-          prompt: |
-            REPO: ${{ github.repository }}
-            ADR PATTERN: ${{ github.event.inputs.adr_glob || 'docs/architecture/ADRs/**/*.md' }}
-
-            Review every Architecture Decision Record matching the pattern above.
-
-            Process ADRs sequentially, one at a time. Do not parallelize — context compounds across reads, and the critique gets sharper after you've seen several.
-
-            For each ADR, perform a critique along five dimensions: codebase fit, reversibility / migration cost, operational cost, cognitive cost / onboarding, and consistency with other ADRs; plus load-bearing assumptions and missing alternatives.
-
-            BUT:
-            - For ADRs that are SOUND, give a 1-2 line summary, not a full critique. Save depth for the ones that need it.
-            - Look for *patterns across ADRs*: recurring assumptions, ADRs that should be revisited together, decisions that have implicitly drifted from prior commitments.
-
-            ## Output
-            Create a SINGLE GitHub Issue using `gh issue create`. Title: "ADR Review Pass — $(date +%Y-%m-%d)". Body:
-
-            **Executive summary** (5 bullets: themes, recurring assumptions, ADRs that should be revisited together, any contradictions surfaced, overall health)
-
-            **Per-ADR findings** (one section per ADR, depth proportional to concern level)
-
-            **Recommended next steps** (concrete, in priority order)
-
-            Constraints:
-            - Honesty over volume. Don't pad.
-            - Group related findings; cite ADR paths and code paths specifically.
-            - Do not edit any ADR. Do not open PRs. Create the Issue only.
