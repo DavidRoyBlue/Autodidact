@@ -262,9 +262,8 @@ and recorded at Stop (`session-issues.mjs`); server-side workflows enforce the r
 (registered in `automations/`). Do not manually create issues or edit labels — the hook and
 folder location handle status; the sole exception is the `in-review` handoff below.
 
-**Hard rule — the owner closes, never Claude.** Never close an issue or set board Status to
-`Done` (the parent-close guard auto-reopens any parent closed while sub-issues are open).
-When your part is done: `gh issue edit #N --add-label in-review --remove-label in-progress`
-and leave it open — never on a parent with open sub-issues; a parent keeps its current label
-and isn't handed off until the owner closes its children. Write "Part of #N" in PR bodies,
-never "Closes #N".
+**Closing.** A PR that fully resolves an issue says `Closes #N`; a session may close an issue
+that merged work fully resolves, with a comment naming the PR. Anything partial, or waiting on
+David's own check or decision, stays open: `gh issue edit #N --add-label in-review --remove-label
+in-progress` and write "Part of #N". A parent with open sub-issues stays open and keeps its label
+(the parent-close guard reopens it).

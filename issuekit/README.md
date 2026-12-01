@@ -23,8 +23,8 @@ AGENTS.md restates a rule it owns.
 
 ## What reads `rules.json`
 
-- **`labels`** + **`flow`** — the label taxonomy and its state machine. `flow.closeAuthority:
-  "owner"` is the system's hard rule: agents hand off with `flow.handoffLabel` and never close.
+- **`labels`** + **`flow`** — the label taxonomy and its state machine; work awaiting the owner
+  is handed off with `flow.handoffLabel`.
 - **`plans`** — which folders are watched and the folder → label snapshot taken at creation
   (the folder itself stays the live status SSOT, per `docs/superpowers/AGENTS.md`).
 - **`board`** — Projects V2 mapping: project number, Status field, label → column, forward-only

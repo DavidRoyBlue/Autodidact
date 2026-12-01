@@ -96,13 +96,12 @@ dependent), **one at a time**. For each issue #N:
    issue that isn't already tracked. If `.claude/issue-map.json` doesn't exist, skip this
    step silently.
 
-### Guardrails (respect the repo's owner-closes model)
+### Guardrails
 
-- **Never** run `gh issue close`, never set a project-board Status to `Done`, and never
-  put a closing keyword in a PR body. The `closes #N` in a commit only takes effect when
-  the **owner merges** to `master` — the close stays owner-initiated, and the
-  `parent-close-guard` workflow still protects the parent.
-- **Never** touch the parent issue #$1 — it stays open until the owner closes it.
+- An issue the work fully resolves closes on merge: `closes #N` in its commit and `Closes #N`
+  in the PR body. Never close one before its work merges, and never one that is partial.
+- Leave the parent issue #$1 open while it has open sub-issues — the `parent-close-guard`
+  workflow reopens it otherwise.
 - Only act on issues you classified AUTONOMOUS in Phase 1. Leave NEEDS_ME and BLOCKED
   issues untouched.
 
