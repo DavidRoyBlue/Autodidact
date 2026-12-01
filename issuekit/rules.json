@@ -39,11 +39,9 @@
     }
   },
   "flow": {
-    "$comment": "Label state machine, least → most advanced. Closing an issue (= board Done) is owner-only; the agent's terminal action is applying the handoff label.",
+    "$comment": "Label state machine, least → most advanced. Closing an issue (= board Done) is outside it: fully resolved work closes it, work awaiting the owner gets the handoff label.",
     "order": ["ready", "in-progress", "in-review"],
-    "handoffLabel": "in-review",
-    "closeAuthority": "owner",
-    "prReference": "Part of #N"
+    "handoffLabel": "in-review"
   },
   "board": {
     "$comment": "GitHub Projects V2 board. Cards move forward only, never off the terminal status.",
