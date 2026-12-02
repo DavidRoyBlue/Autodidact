@@ -2,6 +2,7 @@
 
 The last 20 merged PRs, newest first. Rewritten by the `implementations` workflow on every merge; never edited by hand or by a PR.
 
+- 2026-12-02 #571 docs(tasks): header says issues need no row
 - 2026-12-02 #562 Remove the session-and-issue tracking machinery
 - 2026-12-01 #548 docs(issues): an issue merged work fully resolves gets closed
 - 2026-11-25 #545 Drop CommandCenter from automations README; track AgentPlatform retirement
@@ -21,4 +22,3 @@ The last 20 merged PRs, newest first. Rewritten by the `implementations` workflo
 - 2026-09-29 #385 docs(prod): catch-up deploy runbook + owner checklist (#320)
 - 2026-09-28 #326 fix(db): apply the skipped 0013_onboarding migration; log unhandled 500s
 - 2026-09-28 #323 infra: drop dead LLM_PROVIDER/CHECKPOINTER wiring (ADR-031 follow-up)
-- 2026-09-25 #312 The module teacher runs on AgentPlatform's course-teacher agent (ADR-031)
