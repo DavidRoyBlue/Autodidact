@@ -1,6 +1,6 @@
 # Tasks
 
-> What is owed, one row per task, read each morning by `task-sweep`. A task with a due date goes in Dated, one waiting on something in Blocked, any other in Undated; a follow-up issue is a row too, its `owner/repo#N` in Issue. Dates are `YYYY-MM-DD`; Owner is who does it. A finished task is deleted, not ticked.
+> What is owed outside the issue tracker (a person's decision, test, call or signature; a date; a wait), one row per task, read each morning by `task-sweep`. A due date goes in Dated, a wait in Blocked, any other in Undated; Issue holds its `owner/repo#N` when it has one. Dates are `YYYY-MM-DD`; Owner is who does it. A finished task, or one whose issue closed, is deleted, not ticked.
 
 ## Dated
 
