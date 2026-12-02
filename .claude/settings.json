@@ -19,26 +19,6 @@
             "command": ".claude/hooks/suggest-plan-review.sh"
           }
         ]
-      },
-      {
-        "matcher": "Write",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR\"/issuekit/cli.mjs sync"
-          }
-        ]
-      }
-    ],
-    "UserPromptSubmit": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/first-prompt-issue.mjs",
-            "timeout": 60
-          }
-        ]
       }
     ],
     "SessionStart": [
@@ -61,17 +41,6 @@
             "type": "command",
             "command": "/home/bkd/.local/bin/uvx code-review-graph@2.3.9 enrich 2>/dev/null",
             "timeout": 10
-          }
-        ]
-      }
-    ],
-    "Stop": [
-      {
-        "matcher": "",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node /home/bkd/Projects/Autodidact/.claude/hooks/session-issues.mjs"
           }
         ]
       }

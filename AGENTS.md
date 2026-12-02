@@ -130,7 +130,7 @@ For trivial fixes, use judgment and avoid unnecessary context loading.
 - Root `PRODUCTION.md` = descriptive map — one section per deployable/package (status, stack, secrets, state, key files), each stamped `_verified: YYYY-MM-DD`
 - `docs/architecture/` = system architecture, C4, infra, data model; `docs/architecture/ADRs/` = durable decisions and tradeoffs
 - Nested `AGENTS.md` = **imperative only** — invariants, library rules, testing rules, commands (agent-binding)
-- Folder `README.md` = only for genuinely local operational narrative (e.g. `scripts/`, `e2e/`, `issuekit/`); **no per-service READMEs** — their descriptive content belongs in `PRODUCTION.md`
+- Folder `README.md` = only for genuinely local operational narrative (e.g. `scripts/`, `e2e/`); **no per-service READMEs** — their descriptive content belongs in `PRODUCTION.md`
 - Code comments = non-obvious implementation details only
 
 Link upward instead of duplicating.
@@ -253,17 +253,6 @@ an unfamiliar area.
 
 ## GitHub Issues
 
-The issue system is implemented in `issuekit/` — rules live in `issuekit/rules.json`; run
-`node issuekit/cli.mjs --help`. Plan/spec files under `docs/superpowers/` are mirrored to an
-issue tree by the Write hook (sidecar `.claude/issue-map.json`; never write an `**Issue:**`
-field into files); declare hierarchy with `**Parent:** <parent-filename.md>` in the file body.
-Freeform sessions are tied to an issue at first prompt (`.claude/hooks/first-prompt-issue.mjs`)
-and recorded at Stop (`session-issues.mjs`); server-side workflows enforce the rules
-(registered in `automations/`). Do not manually create issues or edit labels — the hook and
-folder location handle status; the sole exception is the `in-review` handoff below.
-
-**Closing.** A PR that fully resolves an issue says `Closes #N`; a session may close an issue
-that merged work fully resolves, with a comment naming the PR. Anything partial, or waiting on
-David's own check or decision, stays open: `gh issue edit #N --add-label in-review --remove-label
-in-progress` and write "Part of #N". A parent with open sub-issues stays open and keeps its label
-(the parent-close guard reopens it).
+Issues are filed on purpose, by a person or a session for a real task, never by a hook or a
+workflow. A PR that fully resolves an issue says `Closes #N`; a session may close an issue that
+merged work fully resolves, with a comment naming the PR. Anything partial stays open, and its PR says `Part of #N`.
