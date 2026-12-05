@@ -132,7 +132,6 @@ runtime via `apps/mobile/app.config.ts`. See the Mobile section of
 - [GCP / production setup](docs/gcp_infra_setup.md)
 - [Stack decisions](docs/stack.md)
 - [Product vision](docs/product.md)
-- [Roadmap](docs/roadmap.md)
 
 ## Status
 
