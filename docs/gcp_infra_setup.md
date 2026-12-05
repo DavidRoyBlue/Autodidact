@@ -626,8 +626,7 @@ psql "$DATABASE_URL" -Atc "select 'courses', count(*) from courses union all sel
 ```
 
 The last query must equal the 9.4 counts plus the seeded onboarding course and
-its modules. Then tick the checklist in `docs/roadmap.md` (Owner-only) and bump
-the Infra `_verified:` date in `PRODUCTION.md`. Generating a course and opening a
+its modules. Then bump the Infra `_verified:` date in `PRODUCTION.md`. Generating a course and opening a
 module chat end to end is **not** part of this deploy's gate: it is the first
 thing to try afterwards, and a failure there is a bug to file, not a rollback.
 

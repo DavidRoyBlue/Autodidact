@@ -10,8 +10,7 @@
 
 ## Invariants (must not be broken)
 
-- `product.md` owns the product vision. Update it when the product changes, not the roadmap.
-- `roadmap.md` owns phase-by-phase delivery. Use `[x]` for completed items — do not delete them.
+- `product.md` owns the product vision. Update it when the product changes.
 - `stack.md` owns technology choices. Do not add tools here unless a decision was actually made.
 - Architecture docs belong in `architecture/`. Feature plans belong in `superpowers/`.
 - ADRs are in `architecture/ADRs/`. Read their `AGENTS.md` before touching them.
@@ -23,7 +22,7 @@
 | Question | Where to look |
 |---|---|
 | What does this product do? | `product.md` |
-| What's been built / what's next? | `roadmap.md` |
+| What's been built / what's next? | `implementations.md` (built), the repository's open issues (next) |
 | Why was X technology chosen? | `stack.md` |
 | How does the system work? | `architecture/overview.md` |
 | Why was X architectural decision made? | `architecture/ADRs/` |
@@ -41,7 +40,7 @@
 
 ## Anti-patterns to avoid
 
-- Do not put architectural decisions in `product.md` or `roadmap.md`.
+- Do not put architectural decisions in `product.md`.
 - Do not put product decisions in `architecture/`.
 - Do not create implementation plans directly in `docs/` root — use `superpowers/plans/`.
 - Do not duplicate content between files. Link instead.

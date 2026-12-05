@@ -14,7 +14,6 @@ This folder stores structured documents produced during feature development:
 This folder is not responsible for:
 - Architectural decisions (→ [`../architecture/ADRs/`](../architecture/ADRs/))
 - Product vision (→ [`../product.md`](../product.md))
-- Roadmap tracking (→ [`../roadmap.md`](../roadmap.md))
 
 ---
 
