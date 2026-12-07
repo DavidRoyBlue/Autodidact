@@ -1,27 +1,24 @@
 # claude — the @claude listener every pipeline repo carries, byte-identical
 # (installed by `ci-autoland init`; source: ~/Automation/infra/templates).
 #
-# A comment, a review or a new issue that says @claude starts Claude Code on
-# the issue or PR: it answers in one comment it keeps updated and, asked for a
-# change, commits to the PR's branch, or for an issue to a claude/ branch with
-# a link that opens its PR, which then lands through the pipeline like any
-# other. Only someone with write access starts it: the action checks.
+# A comment on an issue or a PR, or a new issue, that says @claude and comes
+# from the owner or a collaborator starts Claude Code: it answers in one
+# comment it keeps updated and, asked for a change, commits to the PR's branch,
+# or for an issue to a claude/ branch with a link that opens its PR, which then
+# lands through the pipeline like any other.
 #
-# GitHub's runner, not a slot here: the action installs and runs Claude Code
-# under the runner's $HOME, which on this machine is David's (ADR 0009). It
-# bills David's Max plan through CLAUDE_CODE_OAUTH_TOKEN (`claude setup-token`,
-# a year, held by Myriam), and a private repo's minutes come from the free
-# pool. Its runs are not a PR's evidence: the gate looks through this workflow
-# as it does through the pipeline's own.
+# Issue events only, never pull_request_*: they run on the default branch, so
+# no check of this workflow lands on a PR's head and the gate needs no
+# exception. GitHub's runner, not a slot here: the action installs and runs
+# Claude Code under the runner's $HOME, which on this machine is David's
+# (ADR 0009). It bills David's Max plan through CLAUDE_CODE_OAUTH_TOKEN
+# (`claude setup-token`, a year, held by Myriam), and a private repo's minutes
+# come from the free pool. Both actions are pinned: they hold that token.
 name: claude
 
 on:
   issue_comment:
     types: [created]
-  pull_request_review_comment:
-    types: [created]
-  pull_request_review:
-    types: [submitted]
   issues:
     types: [opened]
 
@@ -29,13 +26,16 @@ permissions: {}
 
 jobs:
   claude:
+    # private repos only (David, 2026-12-07): on a public one a stranger's text in the thread could steer it
     if: >-
-      contains(github.event.comment.body, '@claude') ||
-      contains(github.event.review.body, '@claude') ||
-      (github.event_name == 'issues' && contains(format('{0} {1}', github.event.issue.title, github.event.issue.body), '@claude'))
+      github.event.repository.private && (
+      (github.event_name == 'issue_comment' && contains(github.event.comment.body, '@claude') &&
+       contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)) ||
+      (github.event_name == 'issues' && contains(format('{0} {1}', github.event.issue.title, github.event.issue.body), '@claude') &&
+       contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association)))
     # on the job, not the workflow: a run whose `if` is false must not take a pending mention's place
     concurrency:
-      group: claude-${{ github.event.issue.number || github.event.pull_request.number }}
+      group: claude-${{ github.event.issue.number }}
       cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -46,10 +46,10 @@ jobs:
       actions: read
       id-token: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 1
-      - uses: anthropics/claude-code-action@v1
+      - uses: anthropics/claude-code-action@d305b0f28abc435c6c13fb5a49abec683fbfc74f # v1.0.296
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           additional_permissions: |
