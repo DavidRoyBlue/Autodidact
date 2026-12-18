@@ -41,6 +41,7 @@ module.exports = {
         'user-bubble': 'hsl(var(--user-bubble) / <alpha-value>)',
         'assistant-bubble': 'hsl(var(--assistant-bubble) / <alpha-value>)',
       },
+      height: { 'button-lg': '52px' },
       borderRadius: { sm: '8px', md: '12px', lg: '16px' },
       fontFamily: {
         sans: ['-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'sans-serif'],
