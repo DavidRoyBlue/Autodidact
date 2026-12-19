@@ -36,5 +36,4 @@ generated      docs/implementations.md
 # Code under the runner's $HOME, which on this machine is David's, so they stay on GitHub's image.
 # Optional: a hosted failure (billing, the action) never holds a PR.
 optional-check claude-review
-optional-check checklist-review
 optional-check doc-sync
