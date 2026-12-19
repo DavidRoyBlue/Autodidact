@@ -46,7 +46,7 @@ One file may hold multiple related entries.
 | CI validation | GH pull request | repo workflow | pre-dates registry — `.github/workflows/ci.yml` |
 | Deploy | `app-release promote` → push to `prod` | repo workflow | pre-dates registry — `.github/workflows/deploy.yml` (docs/gcp_infra_setup.md) |
 | @claude listener | GH issue comment or new issue mentioning @claude (private repos only, so idle here) | repo workflow | `.github/workflows/claude.yml`, stamped by `ci-autoland init` from `~/Automation/infra/templates` |
-| Claude PR reviews | GH pull request | repo workflow | pre-dates registry — `claude-code-review.yml`, `claude-pr-review.yml` |
+| Claude PR review | GH pull request | repo workflow | pre-dates registry — `claude-code-review.yml` (`/code-review`, guided by REVIEW.md) |
 | API doc sync check | GH PR touching `services/api/**` | repo workflow | pre-dates registry — `claude-api-sync-documentation.yml` |
 | Doc sync check | GH pull request | repo workflow | pre-dates registry — `doc-sync-check.yml` |
 | ADR review | GH PR adding an ADR | repo workflow | pre-dates registry — `adr-review.yml` |
