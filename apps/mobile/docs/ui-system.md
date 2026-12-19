@@ -32,7 +32,7 @@ Tokens are CSS variables defined in `src/global.css` and consumed via `tailwind.
 
 **Subtle variants** (e.g. `$primarySubtle` in the old Tamagui theme): express via Tailwind opacity modifier — `bg-primary/[0.13]`, `bg-success/[0.15]`, `bg-warning/[0.15]`, `bg-destructive/[0.15]`.
 
-Reference tokens as Tailwind classes in `className`, e.g. `bg-primary`, `text-muted-foreground`, `border-border`. Never use raw hex values.
+Reference tokens as Tailwind classes in `className`, e.g. `bg-primary`, `text-muted-foreground`, `border-border`. Never use raw hex values — `apps/mobile/eslint.config.mjs` fails lint on a raw colour, length or type size.
 
 ### Typography scale
 
@@ -54,6 +54,7 @@ Use `AppText` / `Heading` components (which apply these classes) rather than inl
 
 - Spacing: Tailwind's default 4px-per-unit scale (`gap-3` = 12px, `p-4` = 16px, etc.).
 - Border radius: `rounded-sm` (8px), `rounded-md` (12px), `rounded-lg` (16px), `rounded-full` (9999px) — configured in `tailwind.config.js`.
+- Height: `h-button-lg` (52px), the large button — configured in `tailwind.config.js`.
 
 ## React Native Reusables — `src/components/ui/`
 
