@@ -4,11 +4,14 @@
 # Runs one `ci-autoland land` pass on the control machine when a PR is
 # labelled (the reviewer's `reviewed` is the one that matters) and whenever
 # the CI workflow finishes (green on a head is what a merge waits for, and a
-# CI run follows every push, so a push needs no event of its own). The pass
-# reads the whole queue: it lands approved green PRs through `finishup`,
-# rebases approved ones that fell behind, hands a PR back to its worker — as
-# a draft — when a rebase conflicts or CI goes red on the rebased head, and
-# never touches a PR labelled `blocked-on-human`.
+# CI run follows every push, so a push needs no event of its own), and when a
+# person removes `blocked-on-human`: his sign-off is acted on at once, not at
+# the sweep's next quarter-hour (Accountability #413), whichever order he
+# lifts it and marks the PR ready in. The pass reads the whole queue: it lands
+# approved green PRs through `finishup`, rebases approved ones that fell
+# behind, hands a PR back to its worker — as a draft — when a rebase conflicts
+# or CI goes red on the rebased head, and never touches a PR labelled
+# `blocked-on-human`.
 #
 # `pull_request_target`, not `pull_request`: this file runs from the default
 # branch, never the PR's copy of it, and nothing here checks the PR out. The
@@ -20,7 +23,7 @@ name: autoland
 
 on:
   pull_request_target:
-    types: [labeled]
+    types: [labeled, unlabeled]
   workflow_run:
     workflows: [CI]
     types: [completed]
@@ -35,6 +38,8 @@ permissions: {}
 
 jobs:
   land:
+    # an App's own label removals (each pass clears consumed labels) start nothing
+    if: github.event.action != 'unlabeled' || (github.event.label.name == 'blocked-on-human' && github.event.sender.type == 'User')
     runs-on: [self-hosted, control, autoland]
     timeout-minutes: 20
     steps:
