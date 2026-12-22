@@ -7,7 +7,7 @@ const hue =
 // outright (bg-white, color="white"), an arbitrary length (text-[13px]), and a type size off the
 // scale of tailwind.config.js (text-base, text-2xl).
 const raw = String.raw`^(white|black)$|#[0-9a-fA-F]{3,8}\b|\b(rgba?|hsla?)\(|-(${hue})-\d{2,3}\b|(?<![\w-])[a-z-]+-(white|black)\b|-\[-?[\d.]+(px|rem|em)\]|(?<![\w-])text-(base|[2-9]xl)(?![\w-])`;
-const look = "A raw value sets look here. Use a token of src/global.css (src/lib/theme-colors.ts for a colour prop), or add one.";
+const look = "A raw value sets look here. Use a token of src/global.css or tailwind.config.js (src/lib/theme-colors.ts for a colour prop), or add one.";
 const tokens = [
   { selector: `Literal[value=/${raw}/]`, message: look },
   { selector: `TemplateElement[value.raw=/${raw}/]`, message: look },
